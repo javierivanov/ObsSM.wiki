@@ -185,4 +185,22 @@ Here's an example:
 ```
 For more information about SCXML you can find it in: http://www.w3.org/TR/scxml/
 ## JSON Log Translate model
+The JSON Log Translate document has all the transitions in the SM Model.
+The purpose of this document is translate a log line into a transition:
+```json
+[
+    {
+       "eventName":"Array.creation",
+       "and_list": [],
+       "or_list": [],
+       "search_list": ["(component CONTROL\/Array[0-9][0-9][0-9] activated and initialized)"],
+       "keyName":"(Array\\d+)",
+       "eventType": "initial"
+    },
+....
+]
+```
+
+Each of the elements of the list are transitions.
+
 ## JSON QUERY BASE
