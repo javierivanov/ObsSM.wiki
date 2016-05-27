@@ -1,6 +1,8 @@
 # ObsSM 1.0 version
 ALMA Log's State Machine Parser
 
+
+
 # ObsSM: Interpreter
 
 * Easy build and run
@@ -136,6 +138,8 @@ As you can see, I'm not a GUI designer, please create your own plugin for visual
 
 ### Custom models
 Also you can use a custom SCXML Model, JSON log translate and JSON query base documents:
+[[Models|models]]
+
 
 ```sh
 ./obssm.sh -c --query_filter "/path/to/JSON" --scxml "/path/to/SCXML" --log_translate "/path/to/JSON"
