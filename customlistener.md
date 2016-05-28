@@ -3,4 +3,92 @@
 ## ObsSM Interpreter
 First you need to know how to how ObsSM works!
 
-The interpreter works using a SCXML Framework [Apache commons scxml](http://commons.apache.org/scxml/)
+The interpreter works using a SCXML Framework [Apache commons scxml](http://commons.apache.org/scxml/) this framework is used to read and parse the SCXML Model and execute the events.
+
+We developed a simple JSON parser who translate a log line message like: 
+```
+LOG MESSAGE EXAMPLE HERE PLS
+``` 
+and the parser says if is a legal event for the state machine or not.
+
+The ObsSM read data from ElasticSearch and for each line log search first for a keyName (See more about keyName in [[Models|models]]) with this keyName the ObsSM has a StateMachineManager who has a single state machine for each keyName.
+The StateMachineManager is waiting on each line for a initial transition to initialize the State Machine.
+
+The StateMachineManager controls the lifecycle of every StateMachine, and on every change over the StateMachine it has a EntryListener who implements a SCXMLListener class:
+
+```java
+public interface SCXMLListener {
+
+    /**
+     * Handle the entry into a TransitionTarget.
+     *
+     * @param state The TransitionTarget entered
+     */
+    void onEntry(TransitionTarget state);
+
+    /**
+     * Handle the exit out of a TransitionTarget.
+     *
+     * @param state The TransitionTarget exited
+     */
+    void onExit(TransitionTarget state);
+
+    /**
+     * Handle the transition.
+     *
+     * @param from The source TransitionTarget
+     * @param to The destination TransitionTarget
+     * @param transition The Transition taken
+     */
+    void onTransition(TransitionTarget from, TransitionTarget to,
+            Transition transition);
+}
+```
+
+In order to simplify the acquisition of vars relatives to a transitions we made another version:
+```
+public abstract class EntryListener implements SCXMLListener {
+
+    /**
+     * Parent state machine execution.
+     */
+    protected StateMachine stateMachine = null;
+
+    /**
+     * Global Manager instance.
+     */
+    protected final Manager manager;
+
+    /**
+     *
+     * @param manager
+     */
+    public EntryListener(Manager manager) {
+        this.manager = manager;
+    }
+    
+    /**
+     * This method will be executed after the parent State machine receive a keyName.
+     */
+    public abstract void initialize();
+    
+    
+    @Override
+    public void onTransition(TransitionTarget from, TransitionTarget to, Transition transition) {
+        onTransition(from, to, transition, Parser.savedArray, Parser.savedTimeStamp, Parser.savedLogLine);
+    }
+    
+    /**
+     * this methods allow to execute what you need, on every transition.
+     * 
+     * @param from
+     * @param to
+     * @param transition
+     * @param array
+     * @param timeStamp
+     * @param logLine
+     */
+    public abstract void onTransition(TransitionTarget from, TransitionTarget to, Transition transition, String array, String timeStamp, String logLine);
+}
+
+```
