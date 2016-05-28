@@ -127,6 +127,7 @@ To create an example we are going to use a similiar code of above.
 CustomEntryListener:
 ```java
 import org.alma.obssm.Manager;
+import org.alma.obssm.sm.EntryListener;
 import org.apache.commons.scxml.model.Transition;
 import org.apache.commons.scxml.model.TransitionTarget;
 
@@ -160,6 +161,13 @@ public class CustomEntryListener extends EntryListener {
 Now we have to compile it!
 ** We suppose you're in the ObsSM folder. **
 ** And you've compiled the ObsSM **
+Compiling process:
 ```sh
+javac -classpath .:target/ObsSM-1.0.jar:target/dependency/commons-scxml-0.9.jar CustomEntryListener.java
+jar cf CustomEntryListener.jar CustomEntryListener.class
+```
 
+Execution:
+```sh
+./obssm.sh -c --date_from="2016-05-22T21:16:22.037" --date_to="2016-05-23T21:16:22.037" --query="*" --listener="CustomEntryListener.jar:CustomEntryListener"
 ```
