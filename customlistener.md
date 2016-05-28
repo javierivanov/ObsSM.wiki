@@ -159,8 +159,8 @@ public class CustomEntryListener extends EntryListener {
 ```
 
 Now we have to compile it!
-* We suppose you're in the ObsSM folder. *
-* And you've compiled the ObsSM *
+*We suppose you're in the ObsSM folder.*
+*And you've compiled the ObsSM*
 Compiling process:
 ```sh
 javac -classpath .:target/ObsSM-1.0.jar:target/dependency/commons-scxml-0.9.jar CustomEntryListener.java
