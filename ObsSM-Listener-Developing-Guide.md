@@ -1,9 +1,9 @@
 # Custom Listener Developing Guide
 
 ## ObsSM Interpreter
-First you need to know how to how ObsSM works!
+First you need to know how ObsSM works!
 
-The interpreter works using a SCXML Framework [Apache commons scxml](http://commons.apache.org/scxml/) this framework is used to read and parse the SCXML Model and execute the events.
+The interpreter works using a SCXML Framework [Apache commons scxml](http://commons.apache.org/scxml/) this framework is used to read and parse the SCXML Model and execute the transitions.
 
 We developed a simple JSON parser who translate a log line message like: 
 ```
@@ -11,7 +11,7 @@ LOG MESSAGE EXAMPLE HERE PLS
 ``` 
 and the parser says if is a legal event for the state machine or not.
 
-The ObsSM read data from ElasticSearch and for each line log search first for a keyName (See more about keyName in [[Models|models]]) with this keyName the ObsSM has a StateMachineManager who has a single state machine for each keyName.
+The ObsSM read data from ElasticSearch and for each line log search first for a keyName (See more about keyName in [[Models|Models]]) with this keyName the ObsSM has a StateMachineManager who has a single state machine for each keyName.
 The StateMachineManager is waiting on each line for a initial transition to initialize the State Machine.
 
 The StateMachineManager controls the lifecycle of every StateMachine, and on every change over the StateMachine it has a EntryListener who implements a SCXMLListener class:
