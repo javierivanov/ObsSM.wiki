@@ -46,7 +46,7 @@ public interface SCXMLListener {
 ```
 
 In order to simplify the acquisition of vars relatives to a transitions we made another version:
-```
+```java
 public abstract class EntryListener implements SCXMLListener {
 
     /**
