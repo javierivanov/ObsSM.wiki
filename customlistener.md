@@ -132,7 +132,7 @@ import org.apache.commons.scxml.model.TransitionTarget;
 
 public class CustomEntryListener extends EntryListener {
 
-    public DefaultEntryListener(Manager manager) {
+    public CustomEntryListener(Manager manager) {
         super(manager);
     }
 
@@ -155,4 +155,11 @@ public class CustomEntryListener extends EntryListener {
     }
 
 }
+```
+
+Now we have to compile it!
+** We suppose you're in the ObsSM folder. **
+** And you've compiled the ObsSM **
+```sh
+
 ```
