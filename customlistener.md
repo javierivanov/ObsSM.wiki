@@ -181,7 +181,6 @@ Like this:
 public class GraphViewer extends EntryListener{
 
     public static Viewer view = null;
-    public static boolean first = true;
     public GraphViewer(Manager m) {
         super(m);
         if (view == null) {
