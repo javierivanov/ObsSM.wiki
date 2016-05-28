@@ -122,6 +122,37 @@ public class DefaultEntryListener extends EntryListener {
 }
 ```
 
-To create a example we are going to use a similiar code of above. 
+To create an example we are going to use a similiar code of above. 
 
 CustomEntryListener:
+```java
+import org.alma.obssm.Manager;
+import org.apache.commons.scxml.model.Transition;
+import org.apache.commons.scxml.model.TransitionTarget;
+
+public class CustomEntryListener extends EntryListener {
+
+    public DefaultEntryListener(Manager manager) {
+        super(manager);
+    }
+
+    @Override
+    public void onEntry(TransitionTarget state) {
+    }
+
+    @Override
+    public void onExit(TransitionTarget state) {
+    }
+
+    @Override
+    public void onTransition(TransitionTarget from, TransitionTarget to, Transition transition, String array, String timeStamp, String logline) {
+        System.out.println("ARRAY: "+array+" EVENT: " + transition.getEvent() + " TO: " + to.getId() + " FROM: " + from.getId() + " TS: " + timeStamp);
+    }
+
+    @Override
+    public void initialize() {
+        System.out.println("I am the array: " + getParent().getKeyName());
+    }
+
+}
+```
