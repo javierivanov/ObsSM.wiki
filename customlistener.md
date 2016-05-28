@@ -172,3 +172,21 @@ Execution:
 ```sh
 ./obssm.sh -c --date_from="2016-05-22T21:16:22.037" --date_to="2016-05-23T21:16:22.037" --query="*" --listener="CustomEntryListener.jar:CustomEntryListener"
 ```
+
+Now we have a custom listener.
+Maybe you want to interconnect data between state machines. On every StateMachine a listener is created, so you can use static vars to share data between all the instances. 
+
+Like this:
+```java
+public class GraphViewer extends EntryListener{
+
+    public static Viewer view = null;
+    public static boolean first = true;
+    public GraphViewer(Manager m) {
+        super(m);
+        if (view == null) {
+            view = new Viewer();
+        }
+    }
+```
+
