@@ -125,7 +125,7 @@ ARRAY: Array002 EVENT: LocalOscillator.antModecontrollercreated TO: LocalOscilla
 
 ### Custom Listener
 Maybe you want to view transitions with a graphical interface. So it's possible to use a custom Listener.
-
+If you want to create your own plugin for a Listener [[Custom Listeners Developing Guide|customlistener]]
 You want to download the third party plugin here before!
 ```sh
 wget https://raw.githubusercontent.com/javierivanov/ObsSM/master/ObsSM_plugins/GraphViewer.jar
