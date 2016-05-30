@@ -6,8 +6,8 @@ First you need to know how ObsSM works!
 The interpreter works using a SCXML Framework [Apache commons scxml](http://commons.apache.org/scxml/) this framework is used to read and parse the SCXML Model and execute the transitions.
 
 We developed a simple JSON parser who translate a log line message like: 
-```
-LOG MESSAGE EXAMPLE HERE PLS
+```log
+2016-05-29T10:57:21.451 CONTROL/Array002 alma.Control.ObservingModes.ArrayMountControllerImpl waitForSubscanStart Not waiting as the subscan started 25.675 seconds ago. 
 ``` 
 and the parser says if is a legal event for the state machine or not.
 
@@ -188,4 +188,3 @@ public class GraphViewer extends EntryListener{
         }
     }
 ```
-
