@@ -160,9 +160,8 @@ public class CustomEntryListener extends EntryListener {
 
 Now we have to compile it!
 
-**We suppose you're in the ObsSM folder.**
-
-**And you've compiled the ObsSM**
+_**We suppose you're in the ObsSM folder.**_
+_**And you've compiled the ObsSM**_
 
 Compiling process:
 ```sh
