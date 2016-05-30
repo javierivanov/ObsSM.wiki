@@ -14,7 +14,7 @@ curl https://raw.githubusercontent.com/javierivanov/ObsSM/master/auto_install.sh
 ## Compiling process, normal procedure
 
 The interpreter works on java version >= 1.7
-
+Tested on Ubuntu 15.10, Oracle jdk 7, maven2.
 * Download sources https://github.com/javierivanov/ObsSM/archive/master.zip
 * Unzip files
 
