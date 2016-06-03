@@ -58,15 +58,6 @@ or
 ObsSM includes a built-in ElasticSearch retriever, and search data directly from the ES server.
 
 
-**Not available yet!**
-Also you can send line logs through the `logSender.py` script.
-If you want to use another port, host, python version or whatever, the scritp is very easy to modify (few lines).
-You can build your own implementation on another language.
-
-* To run the log sender:
-```
-python2 scripts/logSender.py
-```
 # ObsSM: advanced usage
 You can also use a command line, for automatization or externals plugins.
 ## Command Line
@@ -83,7 +74,7 @@ usage: obssm
     --elk_server <elk_server>                          Elastic Search
                                                        Server
  -h,--help                                             show this message
-    --linereader <LineReaderJarFile:LineReaderClass>   Linereader
+    remove --linereader <LineReaderJarFile:LineReaderClass>   Linereader
                                                        implementation
                                                        (Default:
                                                        ElasticSearch)
