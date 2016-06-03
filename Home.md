@@ -143,7 +143,7 @@ This is an application to discover transitions into the log, generating a SCXML 
 
 * To select dates for learning, you have to edit the ```main.py``` file.
 
-
+**Añadir command line options
 ```sh
 python2 Discovery/src/main.py [states.json file]
 ```
