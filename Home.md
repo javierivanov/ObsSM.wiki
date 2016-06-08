@@ -163,7 +163,7 @@ Options:
   -v, --verbose         Show data from transitions
 ```
 
-You can use the obssm.sh in grep mode.
+You can use the obssm.sh in grep mode to obtain logs:
 ```sh
 ./obssm.sh -c --grep --date_from="2016-05-22T21:16:22.037" --date_to="2016-05-23T21:16:22.037" --query="*"
 ```
