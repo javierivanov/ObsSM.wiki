@@ -66,32 +66,32 @@ You can also use a command line, for automatization or externals plugins.
 ```
 Help message:
 ```
+ObsSM/obssm.sh -h
 usage: obssm
- -c,--cmd                                              use a Command Line
-                                                       Interface
-    --date_from <time stamp from>                      TimeStamp from
-    --date_to <time stamp to>                          TimeStamp to
-    --elk_server <elk_server>                          Elastic Search
-                                                       Server
- -h,--help                                             show this message
-    remove --linereader <LineReaderJarFile:LineReaderClass>   Linereader
-                                                       implementation
-                                                       (Default:
-                                                       ElasticSearch)
-    --listener <ListenerJarFile:ListenerClass>         Transition listener
-                                                       (Default:
-                                                       DefaultEntryistener
-                                                       )
-    --log_translate <json file>                        use a given json
-                                                       file to translate
-                                                       log
-    --query <query>                                    Query DSL
-    --query_filter <json file>                         use a given query
-                                                       filter (json) file
-                                                       to search through
-                                                       ElasticSearch
-    --scxml <scxml file>                               use a given scxml
-                                                       file to parse a SM
+ -c,--cmd                                            use a Command Line
+                                                     Interface
+    --date_from <time stamp from>                    TimeStamp from
+    --date_to <time stamp to>                        TimeStamp to
+    --elk_server <elk_server>                        Elastic Search Server
+    --grep <TimeStamp:Array:text:SourceObject:Etc>   Make a grep from
+                                                     Elastic search,
+                                                     arguments are
+                                                     optional.
+ -h,--help                                           show this message
+    --listener <ListenerJarFile:ListenerClass>       Transition listener
+                                                     (Default:
+                                                     DefaultEntryistener)
+    --log_translate <json file>                      use a given json file
+                                                     to translate log
+    --query <query>                                  Query DSL
+    --query_filter <json file>                       use a given query
+                                                     filter (json) file to
+                                                     search through
+                                                     ElasticSearch
+    --scxml <scxml file>                             use a given scxml
+                                                     file to parse a SM
+ -v,--verbose                                        show debugging
+                                                     messages
 ```
 ### Deafult Listener
 If you want to see transitions just like command line output.
@@ -152,6 +152,17 @@ It generates a xml document, so you can save it using:
 python2 Discovery/src/main.py [states.json file] > [model file]
 ```
 ## Downloading Logs from Elastic Search:
+
+Help exec.py
+```sh
+Usage: exec.py [options]
+
+Options:
+  -h, --help            show this help message and exit
+  -f JSON, --file=JSON  JSON Log translate document
+  -v, --verbose         Show data from transitions
+```
+
 You can use the obssm.sh in grep mode.
 ```sh
 ./obssm.sh -c --grep --date_from="2016-05-22T21:16:22.037" --date_to="2016-05-23T21:16:22.037" --query="*"
