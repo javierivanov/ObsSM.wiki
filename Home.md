@@ -65,7 +65,7 @@ You can also use a command line, for automatization or externals plugins.
 ./obssm.sh -h
 ```
 Help message:
-```
+```sh
 ObsSM/obssm.sh -h
 usage: obssm
  -c,--cmd                                            use a Command Line
