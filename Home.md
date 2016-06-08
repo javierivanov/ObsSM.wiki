@@ -139,7 +139,7 @@ Also you can use a custom SCXML Model, JSON log translate and JSON query base do
 
 This is an application to discover transitions into the log, generating a SCXML model.
 
-## Usage:
+## Downloading XML Documents:
 
 * To select dates for learning, you have to edit the ```main.py``` file.
 
@@ -150,4 +150,13 @@ python2 Discovery/src/main.py [states.json file]
 It generates a xml document, so you can save it using:
 ```sh
 python2 Discovery/src/main.py [states.json file] > [model file]
+```
+## Downloading Logs from Elastic Search:
+You can use the obssm.sh in grep mode.
+```sh
+./obssm.sh -c --grep --date_from="2016-05-22T21:16:22.037" --date_to="2016-05-23T21:16:22.037" --query="*"
+```
+So, you can use a pipe:
+```sh
+ObsSM/obssm.sh -c --grep --date_from="2016-05-23T20:16:22.037" --date_to="2016-05-23T21:16:22.037" --query="*" | python2 Discovery/src/exec.py -f json-document.json
 ```
