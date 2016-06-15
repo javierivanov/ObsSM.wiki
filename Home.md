@@ -66,8 +66,7 @@ You can also use a command line, for automatization or externals plugins.
 ```
 Help message:
 ```sh
-ObsSM/obssm.sh -h
-usage: obssm
+usage: obssm.sh
  -c,--cmd                                            use a Command Line
                                                      Interface
     --date_from <time stamp from>                    TimeStamp from
@@ -92,6 +91,15 @@ usage: obssm
                                                      file to parse a SM
  -v,--verbose                                        show debugging
                                                      messages
+
+|=====================GENERAL RECOMENDATIONS==========================|
+|   On all the options use ="". i.e. --query="Array: Array001"        |
+|   TimeStamp format is yyyy-MM-ddThh:mm:ss.zzz                       |
+|   In grep mode you can select columns of data using:                |
+|         --grep="TimeStamp:Array:text"                               |
+|                                                                     |
+| For more information see:https://github.com/javierivanov/ObsSM/wiki |
+|=====================GENERAL RECOMENDATIONS==========================|
 ```
 ### Deafult Listener
 If you want to see transitions just like command line output.
@@ -133,7 +141,7 @@ Also you can use a custom SCXML Model, JSON log translate and JSON query base do
 
 
 ```sh
-./obssm.sh -c --query_filter "/path/to/JSON" --scxml "/path/to/SCXML" --log_translate "/path/to/JSON"
+./obssm.sh -c --query_filter="/path/to/JSON" --scxml="/path/to/SCXML" --log_translate="/path/to/JSON"
 ```
 # Discovery: Transitions
 
@@ -141,15 +149,15 @@ This is an application to discover transitions into the log, generating a SCXML 
 
 ## Downloading XML Documents:
 
-* To select dates for learning, you have to edit the ```main.py``` file.
+* To select dates for learning, you have to edit the ```discovery_xml.py``` file.
 
 **Añadir command line options
 ```sh
-python2 Discovery/src/main.py [states.json file]
+python2 Discovery/src/discovery_xml.py [states.json file]
 ```
 It generates a xml document, so you can save it using:
 ```sh
-python2 Discovery/src/main.py [states.json file] > [model file]
+python2 Discovery/src/discovery_xml.py [states.json file] > [model file]
 ```
 ## Downloading Logs from Elastic Search:
 
